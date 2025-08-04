@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>GS Bilet</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #121212;
+      --foreground: #fff;
+      --gs-yellow: #F5CF6C;
+      --gs-red: #A50034;
+    }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    header {
+      background: #000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #fff;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a, nav button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    nav a:hover, nav button:hover {
+      color: var(--gs-yellow);
+    }
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-yellow {
+      background: linear-gradient(to right, #F5CF6C, #A50034);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn-yellow:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    .btn-yellow:active {
+      transform: translateY(0);
+      opacity: 0.8;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #555;
+      color: #fff;
+    }
+    .btn-outline:hover {
+      color: var(--gs-yellow);
+      border-color: var(--gs-yellow);
+    }
+    .btn-red {
+      background: #A50034;
+      color: #fff;
+    }
+    .btn-red:hover {
+      opacity: 0.9;
+    }
+    main {
+      flex: 1;
+      padding: 2rem 0;
+    }
+    footer {
+      background: #000;
+      border-top: 1px solid #333;
+      color: #aaa;
+      padding: 2rem 0 1rem 0;
+      font-size: 0.95rem;
+    }
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-col {
+      min-width: 200px;
+    }
+    .footer-col h4 {
+      color: var(--gs-yellow);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .footer-social a {
+      color: #aaa;
+      margin-right: 1rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover {
+      color: var(--gs-yellow);
+    }
+    /* Responsive */
+    @media (max-width: 800px) {
+      .header-flex, .footer-flex {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+    }
+    /* Maç kartı hover efekti */
+    .mac-karti:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <a href="/" class="logo">
+        <svg viewBox="0 0 100 100" width="40" height="40">
+          <circle cx="50" cy="50" r="48" fill="#A50034"/>
+          <circle cx="50" cy="50" r="38" fill="#F5CF6C"/>
+          <text x="50" y="65" font-family="Montserrat" font-size="40" font-weight="bold" fill="#A50034" text-anchor="middle">GS</text>
+        </svg>
+        <span class="logo-text">GS Bilet</span>
+      </a>
+      <nav>
+        <a href="/">ANASAYFA</a>
+        <a href="/">MAÇLAR</a>
+        <a href="/">STADYUM</a>
+        <button>HAKKIMIZDA</button>
+        <a href="/">İLETİŞİM</a>
+      </nav>
+      <div class="header-actions">
+        <!-- <button class="btn btn-yellow" id="odeme-btn">ÖDEME</button> -->
+        <button class="btn btn-outline">GİRİŞ YAP</button>
+        <button class="btn btn-red">KAYIT OL</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div id="main-content">
+        <section class="mb-12">
+          <!-- Hero Section -->
+          <section style="margin-bottom:2.5rem;">
+            <div style="
+              position:relative;
+              background: linear-gradient(90deg, #0a0707 0%, #2a1d13 60%, #3a2d13 100%);
+              border-radius:12px;
+              overflow:hidden;
+              min-height:340px;
+              display:flex;
+              align-items:center;
+              padding:2.5rem 2.5rem 2.5rem 2.5rem;
+              margin-bottom:2.5rem;
+              box-shadow:0 2px 16px #0007;
+            ">
+              <!-- Dekoratif SVG -->
+              <svg width="100%" height="100%" viewBox="0 0 1200 340" fill="none" style="position:absolute;top:0;left:0;z-index:1;pointer-events:none;">
+                <circle cx="950" cy="180" r="180" fill="#F5CF6C" fill-opacity="0.07"/>
+                <path d="M0 180 Q600 60 1200 140" stroke="#F5CF6C" stroke-opacity="0.25" stroke-width="3" fill="none"/>
+              </svg>
+              <div style="position:relative;z-index:2;max-width:600px;">
+                <h1 style="font-family:'Montserrat',sans-serif;font-size:3rem;font-weight:300;line-height:1.1;margin-bottom:1.2rem;color:#fff;">
+                  RAM Park'ta <span style="color:#F5CF6C;font-weight:400;">Galatasaray</span><br>heyecanını yaşayın
+                </h1>
+                <p style="color:#f5f5f5;font-size:1.15rem;margin-bottom:2rem;">
+                  Sezonun tüm heyecanını tribünde hissetmek için şimdi biletinizi ayırtın.
+                </p>
+                <div style="display:flex;gap:1rem;">
+                  <button class="btn btn-yellow" style="font-size:1.1rem;padding:0.7rem 2.2rem;">TÜM MAÇLAR</button>
+                  <button class="btn btn-outline" style="font-size:1.1rem;padding:0.7rem 2.2rem;">STADYUM TURU</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- Maç Kartları -->
+          <div class="mac-kartlari" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+            <div class="mac-karti" data-mac-id="1">
+              <img src="images/fenerbahçe.jpg" alt="Galatasaray vs Fenerbahçe" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Fenerbahçe</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">12 Mayıs 2025 - 19:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="1">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="2">
+              <img src="images/beşiktaş.jpg" alt="Galatasaray vs Beşiktaş" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Beşiktaş</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">20 Mayıs 2025 - 20:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="2">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="3">
+              <img src="images/trabzonspor.jpg" alt="Galatasaray vs Trabzonspor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Trabzonspor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">28 Mayıs 2025 - 21:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="3">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="4">
+              <img src="images/başakşehir.jpg" alt="Galatasaray vs Başakşehir" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Başakşehir</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">2 Haziran 2025 - 18:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="4">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="5">
+              <img src="images/konyaspor.jpg" alt="Galatasaray vs Konyaspor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Konyaspor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">10 Haziran 2025 - 19:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="5">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="6">
+              <img src="images/sivasspor.jpg" alt="Galatasaray vs Sivasspor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Sivasspor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">18 Haziran 2025 - 20:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="6">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="7">
+              <img src="images/antalyaspor.jpg" alt="Galatasaray vs Antalyaspor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Antalyaspor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">25 Haziran 2025 - 19:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="7">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="8">
+              <img src="images/alanyaspor.jpg" alt="Galatasaray vs Alanyaspor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Alanyaspor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">1 Temmuz 2025 - 21:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="8">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="9">
+              <img src="images/adanademirspor.jpg" alt="Galatasaray vs Adana Demirspor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Adana Demirspor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">8 Temmuz 2025 - 20:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="9">Bilet Al</button>
+              </div>
+            </div>
+            <div class="mac-karti" data-mac-id="10">
+              <img src="images/kayserispor.jpg" alt="Galatasaray vs Kayserispor" class="mac-karti-resim" style="width:100%; height:240px; object-fit:cover;">
+              <div class="mac-karti-icerik" style="padding:1.5rem;">
+                <h3 style="font-weight:bold; color:#F5CF6C; margin-bottom:0.7rem; font-size:1.2rem;">Galatasaray vs Kayserispor</h3>
+                <div class="mac-detay" style="color:#bbb; font-size:1.05rem;">15 Temmuz 2025 - 19:00</div>
+                <button class="btn btn-yellow" style="margin-top:1.5rem; width:100%; font-size:1.1rem;" data-mac-id="10">Bilet Al</button>
+              </div>
+            </div>
+          </div>
+          <!-- Basitleştirilmiş Hakkımızda -->
+          <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3rem; border: 1.5px solid #222; border-radius: 14px; padding: 2.5rem; background: #161616;">
+            <div style="flex:2; min-width:320px;">
+              <h2 style="font-family:'Montserrat',sans-serif; font-size:2.5rem; font-weight:300; color:#fff; margin-bottom:1.5rem;">Hakkımızda</h2>
+              <p style="color:#eee; font-size:1.15rem; margin-bottom:1.2rem;">
+                GS Bilet, Galatasaray Spor Kulübü'nün resmi biletleme platformudur. 2025 yılında kurulan platformumuz, taraftarlara kolay, güvenli ve hızlı bilet satın alma deneyimi sunmayı amaçlamaktadır.
+              </p>
+              <p style="color:#eee; font-size:1.15rem; margin-bottom:1.2rem;">
+                Modern teknolojiler kullanarak geliştirilen platformumuz, kullanıcı dostu arayüzü ve yenilikçi özellikleriyle taraftarların stadyum deneyimini en üst seviyeye çıkarmayı hedeflemektedir.
+              </p>
+              <p style="color:#eee; font-size:1.15rem;">
+                GS Bilet olarak, her maçta tribünleri sarı-kırmızı renklerle doldurmak ve taraftarlarımıza unutulmaz anlar yaşatmak için çalışıyoruz.
+              </p>
+            </div>
+            <div style="flex:1; min-width:280px; background:#181818; border-radius:12px; padding:2rem; color:#eee; display:flex; flex-direction:column; gap:2rem;">
+              <div>
+                <div style="color:#F5CF6C; font-size:1.25rem; font-family:'Montserrat',sans-serif; font-weight:400; margin-bottom:0.5rem;">Misyonumuz</div>
+                <div style="font-size:1.08rem;">
+                  Taraftarlarımıza en iyi biletleme hizmetini sunarak, stadyum deneyimini daha erişilebilir ve keyifli hale getirmek.
+                </div>
+              </div>
+              <div>
+                <div style="color:#F5CF6C; font-size:1.25rem; font-family:'Montserrat',sans-serif; font-weight:400; margin-bottom:0.5rem;">Vizyonumuz</div>
+                <div style="font-size:1.08rem;">
+                  Spor etkinlikleri için bilet satın alma sürecini yenilikçi teknolojilerle dönüştürerek, taraftar deneyimini sürekli iyileştirmek.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="seat-selection" style="display:none;">
+        <div id="seat-step-1">
+          <div style="margin-bottom:2.2rem;">
+            <div id="mac-baslik" style="font-family:'Montserrat',sans-serif; color:#fff; font-size:2.5rem; font-weight:300; margin-bottom:0.5rem;">
+              Galatasaray vs Fenerbahçe
+            </div>
+            <div id="mac-detay-tarih" class="mac-detay" style="color:#bbb; font-size:1.05rem;">
+              25 Haziran 2025 - 19:00
+            </div>
+          </div>
+          <!-- Koltuklar dinamik olarak buraya gelecek -->
+          <div id="koltuklar-alani" style="margin-bottom:2rem;">
+            <div style="color:#bbb;">Koltuklar yükleniyor...</div>
+          </div>
+          <div style="display:flex; gap:2.5rem; flex-wrap:wrap;">
+            <!-- Sol: Koltuk seçimi ve stadyum -->
+            <div style="flex:2; min-width:300px; max-width:480px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <h2 style="font-family:'Montserrat',sans-serif; color:#fff; font-size:1.5rem; font-weight:300; margin-bottom:1.2rem; text-align:center;">Koltuk Seçimi</h2>
+              <div style="width:100%; max-width:480px; margin-bottom:1.5rem; align-self:flex-end;">
+                <div style="
+                  background:#181818;
+                  border-radius:18px;
+                  box-shadow:0 4px 18px #0006;
+                  padding:1.5rem 1.5rem 1.2rem 1.5rem;
+                  display:flex;
+                  flex-direction:column;
+                  align-items:center;
+                  justify-content:center;
+                  min-height:260px;
+                  ">
+                  <img src="saha.png"
+                       alt="Stadyum veya Koltuk Görseli"
+                       style="width:100%; max-width:420px; aspect-ratio:16/9; object-fit:cover; border-radius:14px; display:block;">
+                  <div style="color:#fff; font-size:1.15rem; margin-top:1rem; text-align:center;">
+                    Seçilen Koltuklar Görseli
+                  </div>
+                </div>
+              </div>
+              <div style="margin-bottom:1.2rem; text-align:center;">
+                <span style="display:inline-block;width:14px;height:14px;background:#A50034;border-radius:4px;margin-right:6px;vertical-align:middle;"></span> VIP
+                <span style="display:inline-block;width:14px;height:14px;background:#2a7de1;border-radius:4px;margin:0 6px 0 14px;vertical-align:middle;"></span> Premium
+                <span style="display:inline-block;width:14px;height:14px;background:#1ebc6b;border-radius:4px;margin:0 6px 0 14px;vertical-align:middle;"></span> Standart
+                <span style="display:inline-block;width:14px;height:14px;background:#444;border-radius:4px;margin:0 6px 0 14px;vertical-align:middle;"></span> Dolu
+              </div>
+              <div style="margin-top:1rem; text-align:right; width:100%;">
+                <button onclick="window.open('örnekmap.html','_blank')" style="background:#222; color:#fff; border:none; border-radius:8px; padding:0.5rem 1rem; font-size:0.95rem; cursor:pointer;">
+                  Detaylı Görünüm
+                </button>
+              </div>
+              <div style="color:#fff; font-size:1rem; margin-bottom:0.5rem; margin-top:1rem; text-align:center;">Derbi Heyecanı</div>
+              <div style="color:#eee; font-size:0.95rem; margin-bottom:0.7rem; text-align:center;">
+                Sezonun en büyük derbisinde yerinizi ayırtın. Bu eşsiz atmosferi kaçırmayın!
+              </div>
+              <div style="color:#F5CF6C; font-size:0.95rem; display:flex; align-items:center; gap:0.5rem; justify-content:center;">
+                <span style="font-size:1.1rem;">&#8505;</span>
+                Bilet satışları maç gününden 2 saat önce sonlanacaktır.
+              </div>
+            </div>
+            <!-- Sağ: Seçilen koltuklar ve ödeme -->
+            <div style="flex:1.2; min-width:320px; background:#232323; border-radius:14px; padding:2rem 2rem 1.5rem 2rem; color:#fff;">
+              <div style="font-size:2rem; font-family:'Montserrat',sans-serif; font-weight:300; margin-bottom:1.5rem;">Seçilen Koltuklar</div>
+              <div id="secilen-koltuklar-ozet" style="border:1.5px dashed #444; border-radius:10px; padding:1.2rem; text-align:center; color:#bbb; margin-bottom:1.5rem;">
+                Henüz koltuk seçilmedi<br>
+                <span style="font-size:0.98rem;">Stadyum haritasından koltuk seçimi yapınız</span>
+              </div>
+              <div style="margin-bottom:1.2rem;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                  <span>Toplam</span><span id="toplam-fiyat-ozet">0 ₺</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                  <span>İşlem Ücreti</span><span id="islem-ucreti-ozet">0 ₺</span>
+                </div>
+                <hr style="border:0;border-top:1px solid #333;margin:1rem 0;">
+                <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;">
+                  <span>Genel Toplam</span><span id="genel-toplam-ozet">0 ₺</span>
+                </div>
+              </div>
+              <form id="odeme-form" style="margin-top:1.5rem;">
+                <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+                  <div style="flex:1;">
+                    <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">Ad Soyad</label>
+                    <input type="text" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;">
+                  </div>
+                </div>
+                <div style="margin-bottom:1rem;">
+                  <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">Kredi Kartı No</label>
+                  <input type="text" maxlength="19" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;letter-spacing:2px;">
+                </div>
+                <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+                  <div style="flex:1;">
+                    <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">Son Kullanma Tarihi</label>
+                    <input type="text" maxlength="5" placeholder="AA/YY" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;">
+                  </div>
+                  <div style="flex:1;">
+                    <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">CVC</label>
+                    <input type="text" maxlength="3" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;">
+                  </div>
+                </div>
+                <button type="submit" style="background:linear-gradient(90deg,#A50034,#F5CF6C);color:#fff;padding:13px 0;border:none;border-radius:8px;font-size:1.15rem;cursor:pointer;width:100%;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;box-shadow:0 2px 8px #0003;">
+                  <span style="vertical-align:middle;font-size:1.3rem;margin-right:0.5rem;">&#128722;</span> Ödemeyi Tamamla
+                </button>
+              </form>
+              <div id="odeme-basarili" style="display:none;color:#1ebc6b;margin-top:1.5rem;font-size:1.15rem;text-align:center;">
+                <span style="font-size:1.5rem;">&#9989;</span> Ödeme başarılı! Biletiniz e-posta adresinize gönderildi.
+              </div>
+              <div style="margin-top:2.2rem; text-align:center; color:#888; font-size:0.98rem;">
+                <span style="color:#F5CF6C;">&#9432;</span> Ödeme bilgileriniz 256-bit SSL ile korunmaktadır.
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Koltuk haritası ve ödeme kısmı (ikinci ekran) -->
+        <div id="koltuk-harita-ekrani" style="display:none; margin-top:2.5rem;">
+          <button onclick="showSeatStep1()" style="margin-bottom:1.5rem; background:#222; color:#fff; border:none; border-radius:8px; padding:0.7rem 1.5rem; font-size:1rem; cursor:pointer;">&larr; Geri Dön</button>
+          <div style="display:flex; gap:2.5rem; flex-wrap:wrap;">
+            <div style="flex:2; min-width:400px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <h2 style="font-family:'Montserrat',sans-serif; color:#fff; font-size:2.2rem; font-weight:300; margin-bottom:1.2rem; text-align:center;">Koltuk Seçimi</h2>
+              <div style="margin-bottom:1.2rem; text-align:center;">
+                <span style="display:inline-block;width:18px;height:18px;background:#A50034;border-radius:4px;margin-right:6px;vertical-align:middle;"></span> VIP
+                <span style="display:inline-block;width:18px;height:18px;background:#2a7de1;border-radius:4px;margin:0 6px 0 18px;vertical-align:middle;"></span> Premium
+                <span style="display:inline-block;width:18px;height:18px;background:#1ebc6b;border-radius:4px;margin:0 6px 0 18px;vertical-align:middle;"></span> Standart
+                <span style="display:inline-block;width:18px;height:18px;background:#444;border-radius:4px;margin:0 6px 0 18px;vertical-align:middle;"></span> Dolu
+              </div>
+              <div style="background:#181818; border-radius:14px; padding:2rem; margin-bottom:2rem; overflow:auto; display:flex; justify-content:center;">
+                <img src="https://i.ibb.co/6b8n6bq/gs-koltuk-harita.png" alt="Stadyum Koltuk Haritası" style="width:100%;max-width:700px;display:block;margin:auto;">
+              </div>
+              <div style="margin-top:1.2rem; text-align:right; width:100%;">
+                <button onclick="window.open('örnekmap.html','_blank')" style="background:#222; color:#fff; border:none; border-radius:8px; padding:0.7rem 1.5rem; font-size:1rem; cursor:pointer;">
+                  Detaylı Görünüm
+                </button>
+              </div>
+              <div style="color:#fff; font-size:1.2rem; margin-bottom:0.7rem; margin-top:1.2rem; text-align:center;">Derbi Heyecanı</div>
+              <div style="color:#eee; font-size:1.05rem; margin-bottom:1.2rem; text-align:center;">
+                Sezonun en büyük derbisinde yerinizi ayırtın. Bu eşsiz atmosferi kaçırmayın!
+              </div>
+              <div style="color:#F5CF6C; font-size:1rem; display:flex; align-items:center; gap:0.5rem; justify-content:center;">
+                <span style="font-size:1.3rem;">&#8505;</span>
+                Bilet satışları maç gününden 2 saat önce sonlanacaktır.
+              </div>
+            </div>
+            <div style="flex:1.2; min-width:320px; background:#232323; border-radius:14px; padding:2rem 2rem 1.5rem 2rem; color:#fff;">
+              <div style="font-size:2rem; font-family:'Montserrat',sans-serif; font-weight:300; margin-bottom:1.5rem;">Seçilen Koltuklar</div>
+              <div id="secilen-koltuklar-ozet" style="border:1.5px dashed #444; border-radius:10px; padding:1.2rem; text-align:center; color:#bbb; margin-bottom:1.5rem;">
+                Henüz koltuk seçilmedi<br>
+                <span style="font-size:0.98rem;">Stadyum haritasından koltuk seçimi yapınız</span>
+              </div>
+              <div style="margin-bottom:1.2rem;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                  <span>Toplam</span><span id="toplam-fiyat-ozet">0 ₺</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                  <span>İşlem Ücreti</span><span id="islem-ucreti-ozet">0 ₺</span>
+                </div>
+                <hr style="border:0;border-top:1px solid #333;margin:1rem 0;">
+                <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;">
+                  <span>Genel Toplam</span><span id="genel-toplam-ozet">0 ₺</span>
+                </div>
+              </div>
+              <form id="odeme-form" style="margin-top:1.5rem;">
+                <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+                  <div style="flex:1;">
+                    <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">Ad Soyad</label>
+                    <input type="text" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;">
+                  </div>
+                </div>
+                <div style="margin-bottom:1rem;">
+                  <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">Kredi Kartı No</label>
+                  <input type="text" maxlength="19" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;letter-spacing:2px;">
+                </div>
+                <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+                  <div style="flex:1;">
+                    <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">Son Kullanma Tarihi</label>
+                    <input type="text" maxlength="5" placeholder="AA/YY" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;">
+                  </div>
+                  <div style="flex:1;">
+                    <label style="font-size:1.05rem; color:#F5CF6C; font-weight:500;">CVC</label>
+                    <input type="text" maxlength="3" required style="width:100%;padding:10px 12px;margin-top:6px;margin-bottom:10px;border-radius:7px;border:1px solid #444;background:#181818;color:#fff;font-size:1.08rem;">
+                  </div>
+                </div>
+                <button type="submit" style="background:linear-gradient(90deg,#A50034,#F5CF6C);color:#fff;padding:13px 0;border:none;border-radius:8px;font-size:1.15rem;cursor:pointer;width:100%;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;box-shadow:0 2px 8px #0003;">
+                  <span style="vertical-align:middle;font-size:1.3rem;margin-right:0.5rem;">&#128722;</span> Ödemeyi Tamamla
+                </button>
+              </form>
+              <div id="odeme-basarili" style="display:none;color:#1ebc6b;margin-top:1.5rem;font-size:1.15rem;text-align:center;">
+                <span style="font-size:1.5rem;">&#9989;</span> Ödeme başarılı! Biletiniz e-posta adresinize gönderildi.
+              </div>
+              <div style="margin-top:2.2rem; text-align:center; color:#888; font-size:0.98rem;">
+                <span style="color:#F5CF6C;">&#9432;</span> Ödeme bilgileriniz 256-bit SSL ile korunmaktadır.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Ödeme Popup Penceresi -->
+      <div id="odeme-popup" style="display:none;position:fixed;top:80px;right:40px;z-index:1002;background:#232323;color:#fff;border-radius:16px;box-shadow:0 8px 32px #000a;padding:2rem;min-width:340px;max-width:95vw;">
+        <button onclick="document.getElementById('odeme-popup').style.display='none'" style="position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:1.7rem;cursor:pointer;">&times;</button>
+        <h2 style="color:#F5CF6C; font-family:'Montserrat',sans-serif; font-size:1.3rem; margin-bottom:1.2rem;">Sepet / Ödeme</h2>
+        <div id="odeme-sepet-icerik"></div>
+        <form id="popup-odeme-form" style="margin-top:1.2rem;">
+          <div style="margin-bottom:1rem;">
+            <label>Ad Soyad</label>
+            <input type="text" name="adsoyad" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+          </div>
+          <div style="margin-bottom:1rem;">
+            <label>Kredi Kartı No</label>
+            <input type="text" name="kartno" maxlength="19" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+          </div>
+          <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+            <div style="flex:1;">
+              <label>Son Kullanma Tarihi</label>
+              <input type="text" name="tarih" maxlength="5" placeholder="AA/YY" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+            </div>
+            <div style="flex:1;">
+              <label>CVC</label>
+              <input type="text" name="cvc" maxlength="3" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+            </div>
+          </div>
+          <button type="submit" style="background:linear-gradient(90deg,#A50034,#F5CF6C);color:#fff;padding:12px 0;border:none;border-radius:8px;font-size:1.1rem;cursor:pointer;width:100%;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;box-shadow:0 2px 8px #0003;">
+            <span style="vertical-align:middle;font-size:1.2rem;margin-right:0.5rem;">&#128722;</span> Ödemeyi Tamamla
+          </button>
+        </form>
+        <div id="popup-odeme-sonuc" style="display:none; color:#1ebc6b; margin-top:1.5rem; font-size:1.15rem; text-align:center;">
+          <span style="font-size:1.5rem;">&#9989;</span> Ödeme başarılı! Satın aldıklarınız aşağıda listelendi.
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer style="background-color: #161616; color: #fff; padding: 4rem 0 2rem; margin-top: 4rem;">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 style="font-family: 'Montserrat', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem;">İLETİŞİM</h4>
+          <p style="color: #bbb; line-height: 1.6;">
+            Ali Sami Yen Spor Kompleksi<br />
+            Türk Telekom Stadyumu<br />
+            info@gsbilet.com
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 style="font-family: 'Montserrat', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem;">SOSYAL MEDYA</h4>
+          <div class="footer-social" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="#" style="color: #F5CF6C; text-decoration: none; font-size: 1rem;">Facebook</a>
+            <a href="#" style="color: #F5CF6C; text-decoration: none; font-size: 1rem;">Twitter</a>
+            <a href="#" style="color: #F5CF6C; text-decoration: none; font-size: 1rem;">Instagram</a>
+            <a href="#" style="color: #F5CF6C; text-decoration: none; font-size: 1rem;">YouTube</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 style="font-family: 'Montserrat', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem;">YASAL</h4>
+          <p style="color: #bbb; margin-bottom: 1rem;">2025 Galatasaray Spor Kulübü. Tüm hakları saklıdır.</p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="#" style="color: #F5CF6C; text-decoration: none;">Gizlilik Politikası</a>
+            <a href="#" style="color: #F5CF6C; text-decoration: none;">Kullanım Şartları</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SADECE SAĞ ÜSTTEKİ ÖDEME BUTONU KALSIN, DİĞERİ SİLİNDİ -->
+  <!-- <button id="odeme-popup-btn" class="btn btn-yellow" style="position:fixed;top:20px;right:40px;z-index:1001;">ÖDEME</button> -->
+  <div id="odeme-popup" style="display:none;position:fixed;top:80px;right:40px;z-index:1002;background:#232323;color:#fff;border-radius:16px;box-shadow:0 8px 32px #000a;padding:2rem;min-width:340px;max-width:95vw;">
+    <button onclick="document.getElementById('odeme-popup').style.display='none'" style="position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:1.7rem;cursor:pointer;">&times;</button>
+    <h2 style="color:#F5CF6C; font-family:'Montserrat',sans-serif; font-size:1.3rem; margin-bottom:1.2rem;">Sepet / Ödeme</h2>
+    <div id="odeme-sepet-icerik"></div>
+    <form id="popup-odeme-form" style="margin-top:1.2rem;">
+      <div style="margin-bottom:1rem;">
+        <label>Ad Soyad</label>
+        <input type="text" name="adsoyad" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label>Kredi Kartı No</label>
+        <input type="text" name="kartno" maxlength="19" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+      </div>
+      <div style="display:flex; gap:1rem; margin-bottom:1rem;">
+        <div style="flex:1;">
+          <label>Son Kullanma Tarihi</label>
+          <input type="text" name="tarih" maxlength="5" placeholder="AA/YY" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+        </div>
+        <div style="flex:1;">
+          <label>CVC</label>
+          <input type="text" name="cvc" maxlength="3" required style="width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #444;background:#181818;color:#fff;">
+        </div>
+      </div>
+      <button type="submit" style="background:linear-gradient(90deg,#A50034,#F5CF6C);color:#fff;padding:12px 0;border:none;border-radius:8px;font-size:1.1rem;cursor:pointer;width:100%;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;box-shadow:0 2px 8px #0003;">
+        <span style="vertical-align:middle;font-size:1.2rem;margin-right:0.5rem;">&#128722;</span> Ödemeyi Tamamla
+      </button>
+    </form>
+    <div id="popup-odeme-sonuc" style="display:none; color:#1ebc6b; margin-top:1.5rem; font-size:1.15rem; text-align:center;">
+      <span style="font-size:1.5rem;">&#9989;</span> Ödeme başarılı! Satın aldıklarınız aşağıda listelendi.
+    </div>
+  </div>
+  <div id="satinalinanlar" style="background:#232323; color:#fff; margin:2rem 0; padding:1rem; border-radius:10px; display:none;">
+    <h3>Satın Alınanlar</h3>
+    <div id="satinalinanlar-listesi"></div>
+  </div>
+  <script>
+    // Maç ID'lerini ve detaylarını sakla
+    const macDetaylari = {
+      1: {
+        tarih: '12 Mayıs 2025',
+        saat: '19:00',
+        rakip: 'Fenerbahçe'
+      },
+      2: {
+        tarih: '20 Mayıs 2025',
+        saat: '20:00',
+        rakip: 'Beşiktaş'
+      },
+      3: {
+        tarih: '28 Mayıs 2025',
+        saat: '21:00',
+        rakip: 'Trabzonspor'
+      },
+      4: {
+        tarih: '2 Haziran 2025',
+        saat: '18:00',
+        rakip: 'Başakşehir'
+      },
+      5: {
+        tarih: '10 Haziran 2025',
+        saat: '19:00',
+        rakip: 'Konyaspor'
+      },
+      6: {
+        tarih: '18 Haziran 2025',
+        saat: '20:00',
+        rakip: 'Sivasspor'
+      },
+      7: {
+        tarih: '25 Haziran 2025',
+        saat: '19:00',
+        rakip: 'Antalyaspor'
+      },
+      8: {
+        tarih: '1 Temmuz 2025',
+        saat: '21:00',
+        rakip: 'Alanyaspor'
+      },
+      9: {
+        tarih: '8 Temmuz 2025',
+        saat: '20:00',
+        rakip: 'Adana Demirspor'
+      },
+      10: {
+        tarih: '15 Temmuz 2025',
+        saat: '19:00',
+        rakip: 'Kayserispor'
+      }
+    };
+
+    // Bilet ekranını göster
+    let aktifMacId = null;
+
+    function showKoltukHaritasi(macId) {
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('seat-selection').style.display = 'block';
+
+      // Maç bilgilerini güncelle
+      const mac = macDetaylari[macId];
+      if (mac) {
+        document.getElementById('mac-baslik').textContent = `Galatasaray vs ${mac.rakip}`;
+        document.getElementById('mac-detay-tarih').textContent = `${mac.tarih} - ${mac.saat}`;
+        document.querySelector('#koltuk-harita-ekrani h2').textContent = `Galatasaray vs ${mac.rakip}`;
+      }
+
+      // Eğer maç değiştiyse sepeti temizle
+      if (aktifMacId !== macId) {
+        aktifMacId = macId;
+        localStorage.removeItem('gsbilet_sepet');
+      }
+
+      // Koltukları yükle
+      loadKoltuklar(macId);
+
+      document.getElementById('seat-step-1').style.display = 'block';
+      document.getElementById('koltuk-harita-ekrani').style.display = 'none';
+      updateSecilenKoltuklarOzet();
+    }
+
+    // Her maç için koltukları AJAX ile çek
+    function loadKoltuklar(macId) {
+      const alan = document.getElementById('koltuklar-alani');
+      alan.innerHTML = '<div style="color:#bbb;">Koltuklar yükleniyor...</div>';
+      fetch('koltuklar.php?mac_id=' + encodeURIComponent(macId))
+        .then(res => res.json())
+        .then(data => {
+          if (data.basarili && Array.isArray(data.veri)) {
+            // Sepetteki koltukları oku
+            let sepet = [];
+            try {
+              sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || [];
+            } catch { sepet = []; }
+            let html = '<div style="display:flex;flex-wrap:wrap;gap:8px;">';
+            data.veri.forEach(koltuk => {
+              // Sepetteyse dolu göster
+              const sepetteVar = sepet.some(s => s.no == koltuk.koltuk_no);
+              const dolu = koltuk.durum == 1 || sepetteVar;
+              html += `<button 
+                class="koltuk-btn" 
+                data-koltuk-no="${koltuk.koltuk_no}" 
+                data-durum="${dolu ? 1 : 0}"
+                style="
+                  width:48px;height:48px;
+                  border-radius:6px;
+                  border:1px solid #444;
+                  background:${dolu ? '#444' : (koltuk.tip==='VIP' ? '#A50034' : koltuk.tip==='Premium' ? '#2a7de1' : '#1ebc6b')};
+                  color:#fff;
+                  opacity:${dolu ? '0.5' : '1'};
+                  cursor:${dolu ? 'not-allowed' : 'pointer'};
+                  font-weight:bold;
+                  font-size:1.1rem;
+                "
+                ${dolu ? 'disabled' : ''}
+              >${koltuk.koltuk_no}</button>`;
+            });
+            html += '</div>';
+            alan.innerHTML = html;
+
+            // Boş koltuklara tıklama ile sepete ekle
+            alan.querySelectorAll('.koltuk-btn').forEach(btn => {
+              if (btn.dataset.durum == "0") {
+                btn.addEventListener('click', function() {
+                  const no = btn.dataset.koltukNo;
+                  const koltuk = data.veri.find(k => k.koltuk_no == no);
+                  sepetEkle({
+                    no: koltuk.koltuk_no,
+                    kategori: koltuk.tip,
+                    fiyat: koltuk.fiyat
+                  });
+                  btn.disabled = true;
+                  btn.style.opacity = '0.5';
+                  btn.style.cursor = 'not-allowed';
+                });
+              }
+            });
+          } else {
+            alan.innerHTML = '<div style="color:#f55;">Koltuklar yüklenemedi.</div>';
+          }
+        })
+        .catch(() => {
+          alan.innerHTML = '<div style="color:#f55;">Koltuklar yüklenemedi.</div>';
+        });
+    }
+
+    // Sepete koltuk ekle (sadece aktif maç için)
+    function sepetEkle(koltuk) {
+      let sepet = [];
+      try {
+        sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || [];
+      } catch { sepet = []; }
+      sepet.push(koltuk);
+      localStorage.setItem('gsbilet_sepet', JSON.stringify(sepet));
+      updateSecilenKoltuklarOzet();
+    }
+
+    // Sepet bilgisini "Seçilen Koltuklar" bölümüne yaz
+    function updateSecilenKoltuklarOzet() {
+      // Sepet bilgisi örnek format: [{no:"A12", kategori:"VIP", fiyat:500}, ...]
+      const sepetStr = localStorage.getItem('gsbilet_sepet');
+      let html = '';
+      let toplam = 0;
+      if (sepetStr) {
+        try {
+          const sepet = JSON.parse(sepetStr);
+          if (Array.isArray(sepet) && sepet.length > 0) {
+            html = '<ul style="list-style:none;padding:0;margin:0 0 1rem 0;">';
+            sepet.forEach(koltuk => {
+              html += `<li style="margin-bottom:0.5rem;">
+                <span style="font-weight:bold;color:#F5CF6C;">${koltuk.no}</span>
+                <span style="color:#bbb;margin-left:0.7rem;">${koltuk.kategori}</span>
+                <span style="float:right;color:#fff;">${koltuk.fiyat} ₺</span>
+              </li>`;
+              toplam += Number(koltuk.fiyat) || 0;
+            });
+            html += '</ul>';
+          } else {
+            html = 'Henüz koltuk seçilmedi<br><span style="font-size:0.98rem;">Stadyum haritasından koltuk seçimi yapınız</span>';
+          }
+        } catch {
+          html = 'Henüz koltuk seçilmedi<br><span style="font-size:0.98rem;">Stadyum haritasından koltuk seçimi yapınız</span>';
+        }
+      } else {
+        html = 'Henüz koltuk seçilmedi<br><span style="font-size:0.98rem;">Stadyum haritasından koltuk seçimi yapınız</span>';
+      }
+      // İşlem ücreti örnek: toplamın %5'i, min 10₺
+      if (toplam > 0) {
+        islemUcreti = Math.max(Math.round(toplam * 0.05), 10);
+      }
+      // Tüm "secilen-koltuklar-ozet" alanlarını güncelle (birden fazla olabilir)
+      document.querySelectorAll('#secilen-koltuklar-ozet').forEach(el => el.innerHTML = html);
+      document.querySelectorAll('#toplam-fiyat-ozet').forEach(el => el.textContent = toplam + ' ₺');
+      document.querySelectorAll('#islem-ucreti-ozet').forEach(el => el.textContent = islemUcreti + ' ₺');
+      document.querySelectorAll('#genel-toplam-ozet').forEach(el => el.textContent = (toplam + islemUcreti) + ' ₺');
+    }
+
+    // Sepete koltuk ekle
+    function sepetEkle(koltuk) {
+      // Mevcut sepeti al
+      const sepetStr = localStorage.getItem('gsbilet_sepet');
+      let sepet = [];
+      if (sepetStr) {
+        try {
+          sepet = JSON.parse(sepetStr) || [];
+        } catch {
+          sepet = [];
+        }
+      }
+      // Koltuğu sepete ekle
+      sepet.push(koltuk);
+      // Sepeti güncelle
+      localStorage.setItem('gsbilet_sepet', JSON.stringify(sepet));
+      // Sepet özetini güncelle
+      updateSecilenKoltuklarOzet();
+    }
+
+    // Bilet alındığında sepetteki koltukları temizle
+    function sepetiTemizle() {
+      localStorage.removeItem('gsbilet_sepet');
+      updateSecilenKoltuklarOzet();
+    }
+
+    // Bilet alındığında sepetteki koltukları temizle
+    function sepetiTemizle() {
+      localStorage.removeItem('gsbilet_sepet');
+      updateSecilenKoltuklarOzet();
+    }
+
+    // Ana ekrana geri dön
+    function showMain() {
+      document.getElementById('main-content').style.display = 'block';
+      document.getElementById('seat-selection').style.display = 'none';
+    }
+
+    // Koltuk haritasını göster
+    function showKoltukHaritasiEkrani() {
+      document.getElementById('seat-step-1').style.display = 'none';
+      document.getElementById('koltuk-harita-ekrani').style.display = 'block';
+      updateSecilenKoltuklarOzet(); // Ekran değişince bilgileri güncelle
+    }
+
+    // İlk adıma geri dön
+    function showSeatStep1() {
+      document.getElementById('seat-step-1').style.display = 'block';
+      document.getElementById('koltuk-harita-ekrani').style.display = 'none';
+      updateSecilenKoltuklarOzet(); // Ekran değişince bilgileri güncelle
+    }
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      // Bilet Al butonlarına event listener ekle
+      document.querySelectorAll('.btn.btn-yellow').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const macId = this.getAttribute('data-mac-id') ||
+                       this.closest('.mac-karti').getAttribute('data-mac-id');
+          if (macId) {
+            localStorage.setItem('sonSecilenMacId', macId);
+            // showKoltukHaritasi(macId); // Kendi içindeki ekranı göstermek yerine örnekmap.html\'e yönlendir
+            window.location.href = `http://localhost/uye_sistemi/örnekmap.html?mac_id=${macId}`; // HTTP adresi ile örnekmap.html\'e git
+          }
+        });
+      });
+      
+      // Ödeme formu submit
+      document.getElementById('odeme-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Sepeti kontrol et
+        const sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || [];
+        if (sepet.length === 0) {
+            alert('Lütfen önce koltuk seçin!');
+            return;
+        }
+        
+        // *** Ödeme işlemi burada sunucuya gönderilmeli ***
+        // Şu anki kod sadece başarılı olduğunu varsayıyor.
+        // Gerçek projede burada fetch veya XMLHttpRequest ile 
+        // sepet ve ödeme bilgileri sunucuya (koltuk_guncelle.php gibi) gönderilir.
+        // Sunucu başarılı yanıt verirse aşağıdaki kısımlar çalışır.
+
+        // Ödeme işlemi başarılı olduğunu varsayalım (Geçici olarak)
+        document.getElementById('odeme-basarili').style.display = 'block';
+
+        // Sepeti temizle
+        localStorage.removeItem('gsbilet_sepet');
+
+        // 3 saniye sonra ana sayfaya dön
+        setTimeout(() => {
+            window.location.href = 'deneme.html'; // Ana sayfaya dön
+        }, 3000);
+    });
+
+      // URL'de showPayment varsa otomatik ödeme ekranına geç
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('showPayment') === 'true') {
+        // Son seçilen maç ID'sini localStorage'dan al
+        const macId = localStorage.getItem('sonSecilenMacId') || 1;
+        showKoltukHaritasi(macId);
+        // Otomatik olarak koltuk haritası ekranını açmak için:
+        // showKoltukHaritasiEkrani();
+      }
+
+      // Sayfa açıldığında seçilen koltuklar özetini güncelle
+      updateSecilenKoltuklarOzet();
+    });
+
+    // Sepet popup'ı aç/kapat
+    document.getElementById('odeme-popup-btn').onclick = function() {
+      // Eğer örnekmap.html'den koltuklar geldiyse onları sepete ekle
+      const secilenKoltuklar = JSON.parse(localStorage.getItem('sonSecilenKoltuklar') || '[]');
+      if (Array.isArray(secilenKoltuklar) && secilenKoltuklar.length > 0) {
+        // Koltukları sepete ekle
+        const sepet = secilenKoltuklar.map(k => ({
+          no: k.no || k.numara,
+          kategori: k.kategori || k.tip,
+          fiyat: k.fiyat || (k.tip === 'vip' ? 20000 : k.tip === 'premium' ? 10000 : 5000)
+        }));
+        localStorage.setItem('gsbilet_sepet', JSON.stringify(sepet));
+        // Koltukları bir kere gösterdikten sonra temizle
+        localStorage.removeItem('sonSecilenKoltuklar');
+      }
+      guncelleOdemePopup();
+      document.getElementById('odeme-popup').style.display = 'block';
+    };
+
+    function guncelleOdemePopup() {
+      // Sepeti oku
+      let sepet = [];
+      // Eğer örnekmap.html'den koltuklar geldiyse onları sepete ekle
+      const secilenKoltuklar = JSON.parse(localStorage.getItem('sonSecilenKoltuklar') || '[]');
+      if (Array.isArray(secilenKoltuklar) && secilenKoltuklar.length > 0) {
+        // Koltukları sepete ekle
+        sepet = secilenKoltuklar.map(k => ({
+          no: k.no || k.numara,
+          kategori: k.kategori || k.tip,
+          fiyat: k.fiyat || (k.tip === 'vip' ? 20000 : k.tip === 'premium' ? 10000 : 5000)
+        }));
+        localStorage.setItem('gsbilet_sepet', JSON.stringify(sepet));
+        // Koltukları bir kere gösterdikten sonra temizle
+        localStorage.removeItem('sonSecilenKoltuklar');
+      } else {
+        try { sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || []; } catch { sepet = []; }
+      }
+      let toplamFiyat = sepet.reduce((acc, k) => acc + (Number(k.fiyat) || 0), 0);
+      let islemUcreti = toplamFiyat > 0 ? Math.max(Math.round(toplamFiyat * 0.05), 10) : 0;
+      let genelToplam = toplamFiyat + islemUcreti;
+      let html = '';
+      if (sepet.length === 0) {
+        html = '<div style="color:#bbb;">Henüz koltuk seçilmedi.</div>';
+      } else {
+        html = '<ul style="margin:0 0 1rem 1.2rem; padding:0; color:#fff; font-size:1.08rem;">' +
+          sepet.map(k => `<li><b>${k.no || k.numara}</b> (${k.kategori || k.tip}) - <span style="color:#F5CF6C">${k.fiyat} ₺</span></li>`).join('') +
+          '</ul>' +
+          `<div style="margin-top:0.7rem;">
+            <b>Toplam Fiyat:</b> <span style="color:#F5CF6C">${toplamFiyat} ₺</span><br>
+            <b>İşlem Ücreti:</b> <span style="color:#F5CF6C">${islemUcreti} ₺</span><br>
+            <b>Genel Toplam:</b> <span style="color:#F5CF6C">${genelToplam} ₺</span>
+          </div>`;
+      }
+      document.getElementById('odeme-sepet-icerik').innerHTML = html;
+    }
+
+    // Ödeme butonuna tıklanınca popup aç
+    document.getElementById('odeme-btn').onclick = function() {
+      guncelleOdemePopup();
+      document.getElementById('odeme-popup').style.display = 'block';
+    };
+
+    // Eğer örnekmap.html'den yönlendirme ile geldiyse popup otomatik açılsın
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('showPayment') === 'true') {
+        setTimeout(function() {
+          document.getElementById('odeme-btn').click();
+        }, 300); // Sayfa yüklenince otomatik aç
+      }
+    });
+
+    // Popup ödeme form submit
+    document.getElementById('popup-odeme-form').onsubmit = function(e) {
+      e.preventDefault();
+      let sepet = [];
+      try { sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || []; } catch { sepet = []; }
+      if (sepet.length === 0) {
+        alert('Sepetiniz boş!');
+        return;
+      }
+      const adsoyad = this.adsoyad.value;
+      const kartno = this.kartno.value;
+      const tarih = this.tarih.value;
+      const cvc = this.cvc.value;
+      const macId = localStorage.getItem('sonSecilenMacId') || 1;
+      let toplamFiyat = sepet.reduce((acc, k) => acc + (Number(k.fiyat) || 0), 0);
+      let islemUcreti = toplamFiyat > 0 ? Math.max(Math.round(toplamFiyat * 0.05), 10) : 0;
+      let genelToplam = toplamFiyat + islemUcreti;
+
+      // Koltuklar ve ödeme bilgileri
+      const gonderilecekKoltuklar = sepet.map(k => ({
+        no: k.no || k.numara,
+        tip: k.kategori || k.tip,
+        fiyat: k.fiyat,
+        odeme_bilgileri: { kart_tarih: tarih }
+      }));
+
+      fetch('koltuk_guncelle.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mac_id: macId,
+          koltuklar: JSON.stringify(gonderilecekKoltuklar),
+          adsoyad,
+          kartno,
+          tarih,
+          cvc,
+          toplam: genelToplam
+        })
+      })
+      .then(res => res.json())
+      .then(res => {
+        if (res.success) {
+          document.getElementById('popup-odeme-form').style.display = 'none';
+          document.getElementById('popup-odeme-sonuc').style.display = 'block';
+          // Satın alınanları göster
+          document.getElementById('satinalinanlar').style.display = 'block';
+          document.getElementById('satinalinanlar-listesi').innerHTML =
+            gonderilecekKoltuklar.map(k => `<div><b>${k.no}</b> (${k.tip}) - <span style="color:#F5CF6C">${k.fiyat} ₺</span></div>`).join('');
+          // Sepeti temizle
+          localStorage.removeItem('gsbilet_sepet');
+          setTimeout(() => {
+            document.getElementById('odeme-popup').style.display = 'none';
+            document.getElementById('popup-odeme-form').style.display = '';
+            document.getElementById('popup-odeme-sonuc').style.display = 'none';
+            guncelleOdemePopup();
+          }, 2500);
+        } else {
+          alert('Hata: ' + (res.message || 'Ödeme başarısız!'));
+        }
+      })
+      .catch(() => {
+        alert('Sunucu hatası! Lütfen tekrar deneyin.');
+      });
+    };
+
+    // Sepet ve ödeme akışını örnekmap.html ile tam entegre et
+    document.addEventListener('DOMContentLoaded', function() {
+      // Eğer örnekmap.html'den yönlendirme ile geldiyse seçilen koltukları sağdaki karta aktar
+      const params = new URLSearchParams(window.location.search);
+
+      const secilenKoltuklar = JSON.parse(localStorage.getItem('sonSecilenKoltuklar') || '[]');
+      if (params.get('showPayment') === 'true' && secilenKoltuklar.length > 0) {
+        // Koltukları gs bilet sepetine ekle
+        const sepet = secilenKoltuklar.map(k => ({
+          no: k.no || k.numara,
+          kategori: k.kategori || k.tip,
+          fiyat: k.fiyat || (k.tip === 'vip' ? 20000 : k.tip === 'premium' ? 10000 : 5000)
+        }));
+        localStorage.setItem('gsbilet_sepet', JSON.stringify(sepet));
+        // Koltukları bir kere gösterdikten sonra temizle
+        localStorage.removeItem('sonSecilenKoltuklar');
+        // Otomatik olarak koltuk seçimi ekranına geç
+        document.getElementById('main-content').style.display = 'none';
+        document.getElementById('seat-selection').style.display = 'block';
+        document.getElementById('seat-step-1').style.display = 'block';
+        document.getElementById('koltuk-harita-ekrani').style.display = 'none';
+        updateSecilenKoltuklarOzet();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+    const params = new URLSearchParams(window.location.search);
+
+    // Eğer ödeme sayfasına yönlendirilmişse
+    if (params.get('showPayment') === 'true') {
+        const macId = params.get('mac_id') || localStorage.getItem('sonSecilenMacId') || '1';
+
+        // Sepeti yükle
+        const sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || [];
+
+        // Maç bilgilerini göster
+        const macDetay = macDetaylari[macId];
+        if (macDetay) {
+            document.getElementById('mac-baslik').textContent = `Galatasaray vs ${macDetay.rakip}`;
+            document.getElementById('mac-detay-tarih').textContent = `${macDetay.tarih} - ${macDetay.saat}`;
+        }
+
+        // Koltuk seçim ekranını göster
+        document.getElementById('main-content').style.display = 'none';
+        document.getElementById('seat-selection').style.display = 'block';
+
+        // Sepet içeriğini güncelle
+        updateSecilenKoltuklarOzet();
+    }
+
+    // Ödeme formu submit
+    document.getElementById('odeme-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Sepeti kontrol et
+        const sepet = JSON.parse(localStorage.getItem('gsbilet_sepet')) || [];
+        if (sepet.length === 0) {
+            alert('Lütfen önce koltuk seçin!');
+            return;
+        }
+
+        // Ödeme işlemi başarılı olduğunu varsayalım
+        document.getElementById('odeme-basarili').style.display = 'block';
+
+        // Sepeti temizle
+        localStorage.removeItem('gsbilet_sepet');
+
+        // 3 saniye sonra ana sayfaya dön
+        setTimeout(() => {
+            window.location.href = 'deneme.html';
+        }, 3000);
+    });
+});
+  </script>
+</body>
+</html>
